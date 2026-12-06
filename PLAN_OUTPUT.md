@@ -26,6 +26,11 @@ En línea: 8 Carácter: 1
 
 Continuing with 'tflocal'...
 
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
 module.identity.data.aws_iam_policy_document.procesamiento_trust: Reading...
 module.identity.data.aws_caller_identity.current: Reading...
 module.identity.data.aws_iam_policy_document.procesamiento_trust: Read complete after 0s [id=1237821689]
@@ -675,6 +680,11 @@ En línea: 12 Carácter: 1
 
 Continuing with 'tflocal'...
 
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
 module.identity.data.aws_iam_policy_document.procesamiento_trust: Reading...
 module.identity.data.aws_caller_identity.current: Reading...
 module.identity.data.aws_iam_policy_document.procesamiento_trust: Read complete after 0s [id=1237821689]
@@ -1293,54 +1303,54 @@ Changes to Outputs:
   + procesamiento_role_arn = (known after apply)
   + s3_endpoint_id         = (known after apply)
   + vpc_id                 = (known after apply)
-module.identity.aws_iam_role.procesamiento: Creating...
-module.network.aws_vpc.this: Creating...
 module.identity.aws_iam_role.auditoria: Creating...
-module.data_lake.aws_s3_bucket.data_lake["bronze"]: Creating...
-module.data_lake.aws_s3_bucket.data_lake["gold"]: Creating...
+module.network.aws_vpc.this: Creating...
+module.identity.aws_iam_role.procesamiento: Creating...
 module.data_lake.aws_s3_bucket.data_lake["silver"]: Creating...
-module.identity.aws_iam_role.auditoria: Creation complete after 1s [id=pulso-dev-rol-auditoria]
-module.identity.aws_iam_role_policy_attachment.auditoria: Creating...
-module.identity.aws_iam_role.procesamiento: Creation complete after 1s [id=pulso-dev-rol-procesamiento]
-module.identity.aws_iam_role_policy_attachment.auditoria: Creation complete after 0s [id=pulso-dev-rol-auditoria/arn:aws:iam::aws:policy/SecurityAudit]
-module.network.aws_vpc.this: Creation complete after 1s [id=vpc-d6c0461c0b435275d]
-module.network.aws_route_table.private: Creating...
-module.network.aws_subnet.private["us-east-1b"]: Creating...
-module.network.aws_subnet.private["us-east-1a"]: Creating...
-module.network.aws_subnet.private["us-east-1b"]: Creation complete after 0s [id=subnet-714b138c928afa498]
-module.network.aws_subnet.private["us-east-1a"]: Creation complete after 0s [id=subnet-8fa535c18a96359ba]
-module.data_lake.aws_s3_bucket.data_lake["bronze"]: Creation complete after 1s [id=pulso-dev-bronze]
-module.data_lake.aws_s3_bucket.data_lake["gold"]: Creation complete after 1s [id=pulso-dev-gold]
+module.data_lake.aws_s3_bucket.data_lake["gold"]: Creating...
+module.data_lake.aws_s3_bucket.data_lake["bronze"]: Creating...
 module.data_lake.aws_s3_bucket.data_lake["silver"]: Creation complete after 1s [id=pulso-dev-silver]
-module.identity.data.aws_iam_policy_document.procesamiento_s3: Reading...
-module.data_lake.aws_s3_bucket_public_access_block.security["bronze"]: Creating...
-module.data_lake.aws_s3_bucket_public_access_block.security["silver"]: Creating...
+module.data_lake.aws_s3_bucket.data_lake["gold"]: Creation complete after 1s [id=pulso-dev-gold]
+module.data_lake.aws_s3_bucket.data_lake["bronze"]: Creation complete after 1s [id=pulso-dev-bronze]
+module.data_lake.aws_s3_bucket_public_access_block.security["gold"]: Creating...
 module.data_lake.aws_s3_bucket_versioning.versioning["silver"]: Creating...
 module.data_lake.aws_s3_bucket_versioning.versioning["bronze"]: Creating...
-module.data_lake.aws_s3_bucket_public_access_block.security["gold"]: Creating...
 module.data_lake.aws_s3_bucket_server_side_encryption_configuration.sse["silver"]: Creating...
+module.data_lake.aws_s3_bucket_public_access_block.security["bronze"]: Creating...
 module.data_lake.aws_s3_bucket_server_side_encryption_configuration.sse["gold"]: Creating...
 module.data_lake.aws_s3_bucket_server_side_encryption_configuration.sse["bronze"]: Creating...
+module.data_lake.aws_s3_bucket_public_access_block.security["bronze"]: Creation complete after 0s [id=pulso-dev-bronze]
+module.data_lake.aws_s3_bucket_public_access_block.security["silver"]: Creating...
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.sse["silver"]: Creation complete after 0s [id=pulso-dev-silver]
+module.identity.data.aws_iam_policy_document.procesamiento_s3: Reading...
 module.identity.data.aws_iam_policy_document.procesamiento_s3: Read complete after 0s [id=3601482500]
 module.identity.aws_iam_policy.procesamiento_s3: Creating...
 module.data_lake.aws_s3_bucket_public_access_block.security["gold"]: Creation complete after 0s [id=pulso-dev-gold]
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.sse["gold"]: Creation complete after 0s [id=pulso-dev-gold]
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.sse["bronze"]: Creation complete after 0s [id=pulso-dev-bronze]
+module.identity.aws_iam_role.auditoria: Creation complete after 1s [id=pulso-dev-rol-auditoria]
+module.identity.aws_iam_role_policy_attachment.auditoria: Creating...
+module.identity.aws_iam_role.procesamiento: Creation complete after 1s [id=pulso-dev-rol-procesamiento]
+module.data_lake.aws_s3_bucket_public_access_block.security["silver"]: Creation complete after 0s [id=pulso-dev-silver]
 module.identity.aws_iam_policy.procesamiento_s3: Creation complete after 0s [id=arn:aws:iam::000000000000:policy/pulso-dev-procesamiento-s3]
 module.identity.aws_iam_role_policy_attachment.procesamiento_s3: Creating...
-module.data_lake.aws_s3_bucket_server_side_encryption_configuration.sse["gold"]: Creation complete after 0s [id=pulso-dev-gold]
-module.data_lake.aws_s3_bucket_public_access_block.security["bronze"]: Creation complete after 0s [id=pulso-dev-bronze]
-module.data_lake.aws_s3_bucket_public_access_block.security["silver"]: Creation complete after 0s [id=pulso-dev-silver]
-module.data_lake.aws_s3_bucket_server_side_encryption_configuration.sse["bronze"]: Creation complete after 0s [id=pulso-dev-bronze]
-module.data_lake.aws_s3_bucket_server_side_encryption_configuration.sse["silver"]: Creation complete after 0s [id=pulso-dev-silver]
-module.network.aws_route_table.private: Creation complete after 0s [id=rtb-cf105a0f65b6baa51]
+module.identity.aws_iam_role_policy_attachment.auditoria: Creation complete after 0s [id=pulso-dev-rol-auditoria/arn:aws:iam::aws:policy/SecurityAudit]
+module.network.aws_vpc.this: Creation complete after 1s [id=vpc-3e6d3663f6388d1b0]
+module.network.aws_route_table.private: Creating...
+module.network.aws_subnet.private["us-east-1b"]: Creating...
+module.network.aws_subnet.private["us-east-1a"]: Creating...
 module.identity.aws_iam_role_policy_attachment.procesamiento_s3: Creation complete after 0s [id=pulso-dev-rol-procesamiento/arn:aws:iam::000000000000:policy/pulso-dev-procesamiento-s3]
-module.network.aws_route_table_association.private["us-east-1a"]: Creating...
+module.network.aws_subnet.private["us-east-1a"]: Creation complete after 0s [id=subnet-3d03aa91e536130ce]
+module.network.aws_subnet.private["us-east-1b"]: Creation complete after 0s [id=subnet-6ed9769fceae66b1e]
+module.network.aws_route_table.private: Creation complete after 0s [id=rtb-98423871866313c92]
 module.network.aws_route_table_association.private["us-east-1b"]: Creating...
+module.network.aws_route_table_association.private["us-east-1a"]: Creating...
 module.network.aws_vpc_endpoint.s3: Creating...
-module.network.aws_route_table_association.private["us-east-1a"]: Creation complete after 0s [id=rtbassoc-32dadd0b02b0ef0bd]
-module.network.aws_route_table_association.private["us-east-1b"]: Creation complete after 0s [id=rtbassoc-e2c1cb0fd53e04d37]
+module.network.aws_route_table_association.private["us-east-1a"]: Creation complete after 1s [id=rtbassoc-e2caf66b5e2e8e3ef]
+module.network.aws_route_table_association.private["us-east-1b"]: Creation complete after 1s [id=rtbassoc-398db00cba14cb3c5]
 module.data_lake.aws_s3_bucket_versioning.versioning["bronze"]: Creation complete after 1s [id=pulso-dev-bronze]
 module.data_lake.aws_s3_bucket_versioning.versioning["silver"]: Creation complete after 1s [id=pulso-dev-silver]
-module.network.aws_vpc_endpoint.s3: Creation complete after 5s [id=vpce-ce9882bb24af7a3c9]
+module.network.aws_vpc_endpoint.s3: Creation complete after 6s [id=vpce-4b0bba09bbbc002e7]
 
 Apply complete! Resources: 23 added, 0 changed, 0 destroyed.
 
@@ -1353,12 +1363,12 @@ bucket_arns = {
   "silver" = "arn:aws:s3:::pulso-dev-silver"
 }
 private_subnet_ids = {
-  "us-east-1a" = "subnet-8fa535c18a96359ba"
-  "us-east-1b" = "subnet-714b138c928afa498"
+  "us-east-1a" = "subnet-3d03aa91e536130ce"
+  "us-east-1b" = "subnet-6ed9769fceae66b1e"
 }
 procesamiento_role_arn = "arn:aws:iam::000000000000:role/pulso-dev-rol-procesamiento"
-s3_endpoint_id = "vpce-ce9882bb24af7a3c9"
-vpc_id = "vpc-d6c0461c0b435275d"
+s3_endpoint_id = "vpce-4b0bba09bbbc002e7"
+vpc_id = "vpc-3e6d3663f6388d1b0"
 ```
 
 ## 3. aws ec2 describe-vpc-endpoints
@@ -1366,63 +1376,14 @@ vpc_id = "vpc-d6c0461c0b435275d"
 {
     "VpcEndpoints": [
         {
-            "VpcEndpointId": "vpce-9e5103766239e5bd8",
+            "VpcEndpointId": "vpce-4b0bba09bbbc002e7",
             "VpcEndpointType": "Gateway",
-            "VpcId": "vpc-a90d83640bd6a6b53",
-            "ServiceName": "com.amazonaws.us-east-1.s3",
-            "State": "deleted",
-            "PolicyDocument": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"*\", \"Resource\": \"*\"}]}",
-            "RouteTableIds": [
-                "rtb-30932815db3038192"
-            ],
-            "SubnetIds": [],
-            "Groups": [],
-            "IpAddressType": "ipv4",
-            "DnsOptions": {
-                "DnsRecordIpType": "ipv4"
-            },
-            "PrivateDnsEnabled": false,
-            "RequesterManaged": false,
-            "NetworkInterfaceIds": [],
-            "DnsEntries": [],
-            "CreationTimestamp": "2026-12-04T15:03:17+00:00",
-            "Tags": [
-                {
-                    "Key": "Name",
-                    "Value": "pulso-dev-vpce-s3"
-                },
-                {
-                    "Key": "CostCenter",
-                    "Value": "CC-1042"
-                },
-                {
-                    "Key": "Environment",
-                    "Value": "dev"
-                },
-                {
-                    "Key": "ManagedBy",
-                    "Value": "terraform"
-                },
-                {
-                    "Key": "Owner",
-                    "Value": "equipo-data-eng"
-                },
-                {
-                    "Key": "Project",
-                    "Value": "pulso-plataforma-datos"
-                }
-            ],
-            "OwnerId": "000000000000"
-        },
-        {
-            "VpcEndpointId": "vpce-ce9882bb24af7a3c9",
-            "VpcEndpointType": "Gateway",
-            "VpcId": "vpc-d6c0461c0b435275d",
+            "VpcId": "vpc-3e6d3663f6388d1b0",
             "ServiceName": "com.amazonaws.us-east-1.s3",
             "State": "available",
             "PolicyDocument": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"*\", \"Resource\": \"*\"}]}",
             "RouteTableIds": [
-                "rtb-cf105a0f65b6baa51"
+                "rtb-98423871866313c92"
             ],
             "SubnetIds": [],
             "Groups": [],
@@ -1434,7 +1395,7 @@ vpc_id = "vpc-d6c0461c0b435275d"
             "RequesterManaged": false,
             "NetworkInterfaceIds": [],
             "DnsEntries": [],
-            "CreationTimestamp": "2026-12-04T15:37:04+00:00",
+            "CreationTimestamp": "2026-12-06T18:18:28+00:00",
             "Tags": [
                 {
                     "Key": "Environment",
@@ -1449,16 +1410,16 @@ vpc_id = "vpc-d6c0461c0b435275d"
                     "Value": "equipo-data-eng"
                 },
                 {
-                    "Key": "Name",
-                    "Value": "pulso-dev-vpce-s3"
-                },
-                {
                     "Key": "Project",
                     "Value": "pulso-plataforma-datos"
                 },
                 {
                     "Key": "CostCenter",
                     "Value": "CC-1042"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "pulso-dev-vpce-s3"
                 }
             ],
             "OwnerId": "000000000000"

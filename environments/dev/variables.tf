@@ -36,3 +36,9 @@ variable "localstack_endpoint" {
   type    = string
   default = "http://localhost:4566"
 }
+
+variable "kinesis_shard_count" {
+  description = "Cantidad de shards del stream de ingesta (1 MB/s de entrada por shard)."
+  type        = number
+  default     = 2
+}

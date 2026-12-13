@@ -27,9 +27,14 @@ provider "aws" {
   skip_requesting_account_id  = true
   s3_use_path_style           = true
   endpoints {
-    s3  = var.localstack_endpoint
-    ec2 = var.localstack_endpoint
-    iam = var.localstack_endpoint
-    sts = var.localstack_endpoint
+    s3             = var.localstack_endpoint
+    ec2            = var.localstack_endpoint
+    iam            = var.localstack_endpoint
+    sts            = var.localstack_endpoint
+    kinesis        = var.localstack_endpoint
+    firehose       = var.localstack_endpoint
+    kms            = var.localstack_endpoint
+    cloudwatch     = var.localstack_endpoint
+    cloudwatchlogs = var.localstack_endpoint
   }
 }

@@ -18,3 +18,8 @@ output "firehose_role_arn" {
   description = "ARN del rol de Firehose."
   value       = module.kinesis.firehose_role_arn
 }
+
+output "alarm_topic_arn" {
+  description = "Topic SNS de las alarmas de ingesta."
+  value       = module.kinesis.alarm_topic_arn
+}

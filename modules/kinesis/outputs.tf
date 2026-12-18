@@ -29,9 +29,18 @@ output "kms_key_arn" {
 }
 
 output "alarm_names" {
-  description = "Nombres de las alarmas de CloudWatch del stream."
+  description = "Nombres de las alarmas de CloudWatch del módulo."
   value = [
     aws_cloudwatch_metric_alarm.write_throughput_exceeded.alarm_name,
     aws_cloudwatch_metric_alarm.read_throughput_exceeded.alarm_name,
+    aws_cloudwatch_metric_alarm.incoming_bytes_near_limit.alarm_name,
+    aws_cloudwatch_metric_alarm.iterator_age.alarm_name,
+    aws_cloudwatch_metric_alarm.firehose_data_freshness.alarm_name,
+    aws_cloudwatch_metric_alarm.firehose_delivery_failures.alarm_name,
   ]
+}
+
+output "alarm_topic_arn" {
+  description = "ARN del topic SNS de alarmas (null si no se crea)."
+  value       = one(aws_sns_topic.alarms[*].arn)
 }

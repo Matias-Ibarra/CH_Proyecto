@@ -36,5 +36,6 @@ provider "aws" {
     kms            = var.localstack_endpoint
     cloudwatch     = var.localstack_endpoint
     cloudwatchlogs = var.localstack_endpoint
+    sns            = var.localstack_endpoint
   }
 }

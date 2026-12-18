@@ -86,3 +86,32 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "create_alarm_topic" {
+  description = "Crea un topic SNS al que notifican todas las alarmas del módulo."
+  type        = bool
+  default     = true
+}
+
+variable "incoming_bytes_alarm_ratio" {
+  description = "Fracción de la capacidad de escritura del stream a partir de la cual avisa la alarma de IncomingBytes (0.8 = 80%)."
+  type        = number
+  default     = 0.8
+
+  validation {
+    condition     = var.incoming_bytes_alarm_ratio > 0 && var.incoming_bytes_alarm_ratio <= 1
+    error_message = "incoming_bytes_alarm_ratio debe estar entre 0 y 1."
+  }
+}
+
+variable "iterator_age_threshold_ms" {
+  description = "Milisegundos de atraso de los consumidores a partir de los cuales salta la alarma de iterator age."
+  type        = number
+  default     = 60000
+}
+
+variable "data_freshness_threshold_seconds" {
+  description = "Segundos que pueden tardar los datos en llegar a S3 antes de que salte la alarma de frescura de Firehose."
+  type        = number
+  default     = 300
+}

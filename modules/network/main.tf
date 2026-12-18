@@ -27,6 +27,43 @@ resource "aws_route_table_association" "private" {
   route_table_id = aws_route_table.private.id
 }
 
+# Política del Gateway Endpoint: solo los buckets del proyecto.
+# El Principal "*" es obligatorio en las políticas de endpoint; lo que se
+# restringe es el recurso. Todo lo que no figure aquí queda denegado.
+data "aws_iam_policy_document" "s3_endpoint" {
+  statement {
+    sid    = "NivelBucketSoloProyecto"
+    effect = "Allow"
+    actions = [
+      "s3:ListBucket",
+      "s3:GetBucketLocation",
+      "s3:ListBucketMultipartUploads",
+    ]
+    resources = var.allowed_bucket_arns
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+  }
+
+  statement {
+    sid    = "NivelObjetoSoloProyecto"
+    effect = "Allow"
+    actions = [
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:AbortMultipartUpload",
+    ]
+    resources = [for arn in var.allowed_bucket_arns : "${arn}/*"]
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+  }
+}
+
 # Gateway Endpoint para S3: sin costo por hora ni por GB, agrega una ruta
 # (prefix list de S3) a las tablas de ruteo indicadas.
 resource "aws_vpc_endpoint" "s3" {
@@ -34,5 +71,6 @@ resource "aws_vpc_endpoint" "s3" {
   service_name      = "com.amazonaws.${var.region}.s3"
   vpc_endpoint_type = "Gateway"
   route_table_ids   = [aws_route_table.private.id]
+  policy            = data.aws_iam_policy_document.s3_endpoint.json
   tags              = merge(var.tags, { Name = "${var.name_prefix}-vpce-s3" })
 }

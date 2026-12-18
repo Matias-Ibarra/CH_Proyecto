@@ -26,6 +26,18 @@ variable "region" {
   type        = string
 }
 
+variable "allowed_bucket_arns" {
+  description = "ARNs de los buckets S3 a los que se permite acceder a través del Gateway Endpoint. Cualquier otro bucket queda bloqueado desde la VPC."
+  type        = list(string)
+  validation {
+    condition = (
+      length(var.allowed_bucket_arns) > 0 &&
+      alltrue([for a in var.allowed_bucket_arns : can(regex("^arn:aws:s3:::[a-z0-9.-]+$", a))])
+    )
+    error_message = "Indicá al menos un ARN de bucket con el formato arn:aws:s3:::nombre-del-bucket (sin '/*')."
+  }
+}
+
 variable "tags" {
   description = "Tags comunes"
   type        = map(string)

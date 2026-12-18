@@ -1,4 +1,5 @@
-# Bootstrap: crea el bucket que va a guardar el state remoto.
+# Bootstrap: crea el bucket que guarda el state remoto y la tabla DynamoDB
+# que se usa para el locking del state.
 # Este proyecto usa state LOCAL a propósito (el huevo y la gallina:
 # no podés guardar el state en un bucket que todavía no existe).
 terraform {
@@ -17,14 +18,16 @@ provider "aws" {
   skip_requesting_account_id  = true
   s3_use_path_style           = true
   endpoints {
-    s3  = var.endpoint
-    sts = var.endpoint
+    s3       = var.endpoint
+    sts      = var.endpoint
+    dynamodb = var.endpoint
   }
 }
 
 variable "region" {
-  type    = string
-  default = "us-east-1"
+  description = "Región de AWS."
+  type        = string
+  default     = "us-east-1"
 }
 
 variable "endpoint" {
@@ -34,8 +37,15 @@ variable "endpoint" {
 }
 
 variable "state_bucket" {
-  type    = string
-  default = "pulso-tfstate-dev"
+  description = "Nombre del bucket S3 que guarda el state remoto de Terraform."
+  type        = string
+  default     = "pulso-tfstate-dev"
+}
+
+variable "lock_table" {
+  description = "Nombre de la tabla DynamoDB usada para el locking del state."
+  type        = string
+  default     = "pulso-tflock-dev"
 }
 
 resource "aws_s3_bucket" "state" {
@@ -65,4 +75,29 @@ resource "aws_s3_bucket_public_access_block" "state" {
   restrict_public_buckets = true
 }
 
-output "state_bucket" { value = aws_s3_bucket.state.bucket }
+# Tabla de locking: evita que dos `apply` simultáneos corrompan el state.
+# Terraform exige que la clave de partición se llame exactamente "LockID".
+resource "aws_dynamodb_table" "tf_lock" {
+  name         = var.lock_table
+  billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "LockID"
+
+  attribute {
+    name = "LockID"
+    type = "S"
+  }
+
+  lifecycle {
+    prevent_destroy = true # si se borra, se pierde la protección contra applies concurrentes
+  }
+}
+
+output "state_bucket" {
+  description = "Bucket S3 del state remoto."
+  value       = aws_s3_bucket.state.bucket
+}
+
+output "lock_table_name" {
+  description = "Tabla DynamoDB de locking del state."
+  value       = aws_dynamodb_table.tf_lock.name
+}
